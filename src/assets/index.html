@@ -1,0 +1,146 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Пульт ведущего</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 14px 80px;max-width:550px;background:#08162a;color:#fff;font:16px system-ui}header{color:#70edcc;font-weight:700;letter-spacing:2px;font-size:12px}section,details{margin-top:16px;padding:16px;background:#132740;border-radius:20px}h2{font-size:21px;margin:12px 0}small{color:#b4cbe0}button,input,select{font:inherit;border:0;border-radius:13px;color:white;background:#25405b;padding:12px;min-height:48px;min-width:0}button{font-weight:600;cursor:pointer}button:active{opacity:.6}button:disabled{opacity:.35}div,form{display:flex;gap:8px;margin:9px 0;align-items:center}div>*,form input{flex:1}b{overflow-wrap:anywhere}button.main{width:100%;background:#76edd0;color:#092636;padding:17px}#answer{background:#ffcf80;color:#382709}summary{cursor:pointer}label{display:flex;align-items:center;gap:10px;border-bottom:1px solid #284059}input[type=checkbox]{width:21px;flex-shrink:0;accent-color:#76edd0}#list{max-height:50vh;overflow:auto}#q{width:100%;margin-top:10px}#teams button{flex:0 0 46px}#teams strong{flex:0 0 28px;text-align:center}#teams div{border-top:1px solid #284059;padding-top:8px}
+</style>
+<header><span>НОВОГОДНИЙ КВИЗ</span><strong>2027</strong>Пульт ведущего</header>
+<div id=modes><button id=main onclick="send('main')">На главную</button><button id=music onclick="send('quiz','music')">♫ Музыка</button><button id=movies onclick="send('quiz','movies')">▶ Кино</button><button id=million onclick="send('quiz','million')">Миллионер</button><button id=phrases onclick="send('quiz','phrases')">Закончи фразу</button></div>
+<style>#modes{margin:18px 0 0;background:#132740;padding:5px;border-radius:17px}#modes button{background:transparent;color:#aac0d7}#modes button.active{background:#ffcf80;color:#382709}button[hidden],option[hidden]{display:none}</style>
+<style>
+body{padding-top:12px;background:radial-gradient(ellipse at top,#193f90,#071439 640px);min-height:100vh}
+header{background:linear-gradient(90deg,#00164b88,transparent 70%),url("winter.jpg") center 48% / cover;border-radius:24px;padding:20px;box-shadow:0 12px 30px #020e3033;letter-spacing:0;font-size:15px;color:white}
+header span{display:block;color:#9dfff3;font-size:10px;letter-spacing:1px}
+header strong{display:block;font:950 48px/1.12 system-ui;letter-spacing:-2px;color:#ffe079;text-shadow:0 3px #a4342c}
+section,details,#modes{background:linear-gradient(140deg,#183671,#101f4d);border:1px solid #ffffff20;box-shadow:0 8px 22px #0002}
+#modes{margin:12px 0 0}#modes button.active{background:#ffdf80;color:#14254b}
+button,input,select{background:#2a447a}button.main{background:linear-gradient(120deg,#ff4b66,#d32050);color:white;box-shadow:0 4px 16px #ee214933}
+#answer{background:#92efdf;color:#103345}#status{color:#8ef0dc;font-size:14px;margin:6px 0 12px}#info{font-weight:bold;color:#ffdf80}#teams div{border-color:#ffffff20}
+label{border-color:#ffffff20;font-size:14px;padding:6px 0}label button{font-size:13px;min-height:40px;padding:9px}#track{font-size:19px;margin-bottom:4px}small{color:#d4e4ff}
+#collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 0}
+#collections[hidden]{display:none}
+#collections button{font-size:clamp(12px,3.55vw,15px);padding:10px 6px;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:3px;background:#193369;border:1px solid #416399;line-height:1.16;text-align:left;overflow-wrap:normal}
+#collections b{padding:4px 5px;background:#0002;border-radius:8px;font-size:12px}
+#collections button[aria-pressed=true]{background:#92efdf;color:#092636;border-color:#92efdf}
+#collections button[aria-pressed=true] b{background:#ffffff80}
+#collections+section{margin-top:10px}
+</style><nav id=collections hidden aria-label="Подборки кино">
+<button onclick="send('group',0)">Все фильмы<b></b></button>
+<button onclick="send('group',1)">Новогодние<b></b></button>
+<button onclick="send('group',2)">Российские и СССР<b></b></button>
+<button onclick="send('group',3)">Зарубежные<b></b></button>
+</nav><style>#modes button{padding:10px 2px;font-size:clamp(12px,3.55vw,16px)}#million{flex:1.35}#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.play #media,body.play #library,body.play #finish,body.play #general,body:not(.play) #game{display:none}#game button{margin:4px 0;width:100%}#game .gold{background:#ffde88;color:#122247}#game button:disabled{opacity:.42}#game article{display:grid;grid-template-columns:1fr 1fr;gap:6px}#game h2{color:#ffde88}</style>
+<section id=game></section><section id=media><small id=info>Подключение…</small><h2 id=track>Пульт ведущего</h2><p id=status></p>
+<button class=main id=next onclick="send('next')">▶ Следующая песня</button>
+<div><button id=pause onclick="send('pause')">Пауза</button><button id=repeat onclick="send('repeat')">Повтор</button></div>
+<div><button id=answer onclick="send('answer')">Ответ</button><button id=karaoke onclick="send('karaoke')">Караоке</button></div>
+<small>Длина следующего фрагмента </small><select id=duration onchange="send('time',this.value)"><option>5<option>10<option>16<option>20<option>30<option>45<option>60</select> с</section>
+<section><h2>Команды</h2><article id=teams></article><form onsubmit="event.preventDefault();send('add',el('team').value);el('team').value=''"><input id=team placeholder="Название команды" maxlength=22 required><button>Добавить</button></form>
+<div id=finish><button onclick="send('scores')">Счёт на ТВ</button><button onclick="send('final')">Финал ★</button></div></section>
+<details id=library><summary><span id=selection>Выбор песен</span></summary><input type=search placeholder="Песня или исполнитель" id=q oninput="render()"><div><button onclick="send('all')">Выбрать все</button><button onclick="send('none')">Снять все</button></div><small>▶ ТВ — предпросмотр без зачёта раунда</small><article id=list></article><button onclick="send('refresh')">Обновить каталоги</button></details>
+<div id=general><button onclick="send('home')">Заставка</button><button onclick="confirm('Обнулить очки и историю обоих квизов?')&&send('reset')">Новая игра</button></div>
+<script>
+const el=id=>document.getElementById(id);let state={},songs=[],busy=false;
+async function api(a,v=''){let r=await fetch('?'+a+'='+encodeURIComponent(v),{method:'POST',headers:{'X-Quiz':'live'},signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();return r.json()}
+function render(){let l=el('list'),pos=l.scrollTop;l.replaceChildren();songs.forEach((s,i)=>{let n=s.title+' · '+s.artist+(state.cinema&&state.group===1&&s.channelTV?' · '+s.channelTV:'');if(!n.toLowerCase().includes(el('q').value.toLowerCase()))return;let row=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!state.off.includes(s.localVideoFile);c.onchange=()=>send('toggle',i);row.append(c,n);let preview=document.createElement("button");preview.type="button";preview.textContent="▶ ТВ";preview.style.cssText="margin-left:auto;white-space:nowrap";preview.onclick=e=>{e.preventDefault();send("preview",i)};row.append(preview);l.append(row)});l.scrollTop=pos}
+let queue=Promise.resolve();
+function send(a='',v=''){queue=queue.then(async()=>{busy=true;try{
+let s=await api(a,v),old=state;state=s;
+let film=s.cinema,m=s.million,p=s.phrases,mini=!!(m||p);
+el('phrases').classList.toggle('active',!!p);
+if(p && JSON.stringify(p)!==JSON.stringify(old.phrases)){
+ const box=el('game');
+ box.replaceChildren();
+ function add(tag, label, parent=box){
+   const item=document.createElement(tag);
+   item.textContent=label;
+   parent.append(item);
+   return item;
+ }
+ function action(label, command, value='', primary=false){
+   const button=add('button',label);
+   if(primary)button.className='main';
+   button.onclick=()=>send('phrase.'+command,value);
+   return button;
+ }
+ add('h2','Закончи фразу');
+ add('small','Цикл '+p.cycle+' · Показано '+p.shown+' из '+p.size);
+ if(p.error)add('p',p.error);
+ if(!p.size){
+   add('p','Каталог фраз недоступен.');
+ }else if(p.phase==='intro'||p.phase==='summary'){
+   if(p.phase==='summary')add('p','Угадано '+p.guessed+' из '+p.total+'. Не угадано '+p.missed+'.');
+   const label=add('label','Раундов за игру ');
+   const select=add('select','',label);
+   [5,10,15,20,30].forEach(n=>{const option=add('option',n,select);option.value=n;});
+   select.value=10;
+   action('Начать игру','start',10,true).onclick=()=>send('phrase.start',select.value);
+ }else{
+   add('p','Раунд '+p.round+' из '+p.total+' · '+p.category);
+   add('h3',p.start+' …');
+   add('p','Ответ для ведущего · '+p.end);
+   add('small','Источник · '+p.source);
+   if(p.phase==='question'){
+     action('Подсказка на ТВ','hint').disabled=p.hint;
+     action('Угадали · показать ответ','guess','',true);
+     action('Не угадали · показать ответ','miss');
+   }else{
+     action(p.round===p.total?'Показать итоги':'Следующая фраза','next','',true);
+   }
+   action('Завершить партию','reset').onclick=()=>confirm('Завершить текущую партию?')&&send('phrase.reset');
+ }
+}
+document.body.classList.toggle('play',mini);
+el('million').classList.toggle('active',!!m);
+if(JSON.stringify(m)!==JSON.stringify(old.million)&&m){
+let box=el('game');box.replaceChildren();
+function item(tag,label,parent=box){let e=document.createElement(tag);e.textContent=label;parent.append(e);return e}
+function btn(label,action,v='',parent=box,style=''){let b=item('button',label,parent);b.className=style;b.onclick=()=>send('mil'+action,v);return b}
+item('small','Кто хочет стать миллионером?');
+item('h2',m.line);
+btn(m.sound?'♪ Выключить звук':'Включить звук','sound');
+if(m.phase==='intro'){
+item('p','360 вопросов · 3 уровня сложности. Несгораемые суммы — 5 000 и 100 000 ₽. За игру можно воспользоваться каждой подсказкой один раз.');
+btn('Начать игру','start','',box,'main')
+}else{
+item('p',m.q);
+let ask=m.phase==='ask',grid=item('article','');
+m.answers.forEach((v,j)=>{
+let b=btn('ABCD'[j]+' · '+v,'pick',j,grid,j===m.pick?'gold':'');
+b.disabled=!ask||!!(m.mask&(1<<j));
+if(!ask&&j===m.key)b.style.background='#09805a'
+});
+item('p','Для ведущего · '+ 'ABCD'[m.key]+' — '+m.answers[m.key]);
+if(ask){
+btn('Подтвердить ответ','check','',box,'main').disabled=m.pick<0;
+let r=item('div','');
+['50 на 50','Зал','Друг'].forEach((t,i)=>btn(t,'help',1<<i,r).disabled=!!(m.used&(1<<i)));
+if(m.hint)item('small',m.hint);
+if(m.bank!=='0')btn('Забрать '+m.bank+' ₽','take').onclick=()=>confirm('Завершить игру и забрать деньги?')&&send('miltake')
+}else if(m.phase==='right')btn('Следующий вопрос','next','',box,'main');
+btn('Начать заново','reset').onclick=()=>confirm('Сбросить только «Миллионера»?')&&send('milreset')
+}
+}
+
+el('collections').hidden=mini||!film;
+Array.from(el('collections').children).forEach((btn,i)=>{
+ btn.setAttribute('aria-pressed',String(i===s.group));
+ btn.firstElementChild.textContent=s.groups[i];
+});
+el('main').classList.toggle('active',!!s.main);el('music').classList.toggle('active',!s.main&&!mini&&!film);el('movies').classList.toggle('active',!s.main&&!mini&&film);
+el('karaoke').hidden=film;
+el('next').textContent=film?'▶ Следующий фильм':'▶ Следующая песня';
+el('selection').textContent=film?'Состав подборки':'Выбор песен';
+el('q').placeholder=film?'Фильм, страна, канал или год':'Песня или исполнитель';
+for(let opt of el('duration').options)opt.hidden=opt.disabled=film&&Number(opt.value)>30;
+if(old.cinema!==film||old.group!==s.group){el('q').value='';el('list').scrollTop=0;}
+el('info').textContent='Раунд '+s.round+'   •   Осталось '+s.left+' из '+s.count;
+el('track').textContent=s.track||(film?'Угадай фильм':'Угадай мелодию');el('status').textContent=s.paused?'Пауза':s.status;
+el('pause').textContent=s.paused?'Продолжить':'Пауза';el('pause').disabled=!s.ready;el('next').disabled=!s.left;
+for(let k of ['answer','repeat','karaoke'])el(k).disabled=!s.track;
+el('duration').value=s.seconds;
+if(JSON.stringify(old.teams)!=JSON.stringify(s.teams)){
+let box=el('teams');box.replaceChildren();s.teams.forEach((t,i)=>{let row=document.createElement('div'),b=document.createElement('b'),n=document.createElement('strong');b.textContent=t.name;n.textContent=t.score;row.append(b);
+for(let [x,y] of [['−','minus'],['+','plus'],['×','remove']]){let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>{if(y!='remove'||confirm('Удалить '+t.name+'?'))send(y,i)};row.append(btn);if(y=='minus')row.append(n)}box.append(row)})}
+if(old.cinema!==film||old.group!==s.group||old.revision!==s.revision||s.count!==songs.length||old.loading&&!s.loading){songs=await api('catalog');render()}else if(JSON.stringify(old.off)!=JSON.stringify(s.off))render()
+}catch(e){if(document.body.classList.contains('play')){el('game').textContent='Нет связи с ТВ';state.million=null;state.phrases=null}el('status').textContent='Нет связи. Проверьте адрес на экране ТВ.'}finally{busy=false}})}
+send();setInterval(()=>{if(!busy&&!document.hidden)send()},1500)
+</script></html>
