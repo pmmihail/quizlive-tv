@@ -1,7 +1,6 @@
 package ru.newyear.quiz.live;
 import android.app.*;
 import android.content.*;
-import android.database.Cursor;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -406,7 +405,7 @@ static class Deck {
   workers.execute(()->{while(!server.isClosed())try{Socket s=server.accept();workers.execute(()->serve(s));}catch(Exception e){break;}});
   load();
   }catch(Exception e){status="Ошибка запуска пульта";loading=false;}
-  draw();maybeCheckUpdate(false);}
+  draw();maybeCheckUpdate(false);ensureDownloadReceiver();}
  String read(InputStream in)throws Exception{try(Scanner sc=new Scanner(in,"UTF-8")){return sc.useDelimiter("\\A").next();}}
  JSONObject fetch(String url)throws Exception{URLConnection c=new URL(url.startsWith("http")?url:base+url).openConnection();c.setConnectTimeout(10000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","QuizLive/2.9");c.setRequestProperty("Accept","application/json");return new JSONObject(read(c.getInputStream()));}
  void choose(boolean film){
@@ -534,7 +533,7 @@ static class Deck {
   if(!mainVisible||isFinishing()||updateOffered||(updateDialog!=null&&updateDialog.isShowing()))return;
   updatePending=false;updateOffered=true;
   updateDialog=new AlertDialog.Builder(this).setTitle("Доступно обновление")
-   .setMessage("В GitHub опубликована версия "+tag.replaceFirst("^[vV]","")+".\nСейчас установлена "+appVersionName()+".\n\nОткрыть страницу обновления?")
+   .setMessage("В GitHub опубликована версия "+tag.replaceFirst("^[vV]","")+".\nСейчас установлена "+appVersionName()+".\n\nСкачать и установить обновление?")
    .setPositiveButton("Обновить",(d,w)->startUpdateDownload())
    .setNegativeButton("Позже",null).setCancelable(true).show();
   try{updateDialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();}catch(Exception ignored){}
@@ -557,9 +556,10 @@ static class Deck {
    req.setDescription("Загрузка обновления приложения");
    req.setMimeType("application/vnd.android.package-archive");
    req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-   req.setDestinationInExternalFilesDir(this,Environment.DIRECTORY_DOWNLOADS,"QuizLive-update-"+System.currentTimeMillis()+".apk");
+   String fileName="QuizLive-update-"+System.currentTimeMillis()+".apk";
+   req.setDestinationInExternalFilesDir(this,Environment.DIRECTORY_DOWNLOADS,fileName);
    updateDownloadId=dm.enqueue(req);
-   getSharedPreferences("quiz",0).edit().putLong("updateDownloadId",updateDownloadId).apply();
+   getSharedPreferences("quiz",0).edit().putLong("updateDownloadId",updateDownloadId).putString("updateFileName",fileName).apply();
    Toast.makeText(this,"Загрузка обновления… По завершении откроется установщик",Toast.LENGTH_LONG).show();
   }catch(Exception e){
    Toast.makeText(this,"Не удалось начать загрузку. Открываю страницу обновления",Toast.LENGTH_LONG).show();
@@ -569,33 +569,36 @@ static class Deck {
  void ensureDownloadReceiver(){
   if(downloadReceiver!=null)return;
   downloadReceiver=new BroadcastReceiver(){
-   public void onReceive(Context c,Intent intent){checkDownloaded(intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID,-1));}
+   public void onReceive(Context c,Intent intent){
+    long id=intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID,-1);
+    if(id>0&&id==getSharedPreferences("quiz",0).getLong("updateDownloadId",-1)&&!checkDownloaded(id))
+     Toast.makeText(MainActivity.this,"Загрузка обновления не завершилась. Проверьте интернет и повторите",Toast.LENGTH_LONG).show();
+   }
   };
   IntentFilter filter=new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
   if(Build.VERSION.SDK_INT>=33)registerReceiver(downloadReceiver,filter,Context.RECEIVER_EXPORTED);
   else registerReceiver(downloadReceiver,filter);
  }
- void checkDownloaded(long id){
-  if(id<=0)return;
-  long expected=getSharedPreferences("quiz",0).getLong("updateDownloadId",-1);
-  if(id!=expected)return;
-  DownloadManager dm=(DownloadManager)getSystemService(DOWNLOAD_SERVICE);
-  Cursor c=dm.query(new DownloadManager.Query().setFilterById(id));
-  if(c==null)return;
-  boolean ok=false;
-  try{ok=c.moveToFirst()&&c.getInt(c.getColumnIndex(DownloadManager.COLUMN_STATUS))==DownloadManager.STATUS_SUCCESSFUL;}finally{c.close();}
-  if(!ok)return;
-  getSharedPreferences("quiz",0).edit().remove("updateDownloadId").apply();
+ boolean checkDownloaded(long id){
+  if(id<=0)return false;
+  SharedPreferences prefs=getSharedPreferences("quiz",0);
+  if(id!=prefs.getLong("updateDownloadId",-1))return false;
+  String name=prefs.getString("updateFileName","");
+  File dir=getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+  File file=dir==null?null:new File(dir,name);
+  if(name.isEmpty()||file==null||!file.exists()||file.length()==0)return false;
+  prefs.edit().remove("updateDownloadId").remove("updateFileName").apply();
   updateDownloadId=-1;
   try{
-   android.net.Uri uri=dm.getUriForDownloadedFile(id);
-   if(uri==null){openUpdatePage();return;}
+   android.net.Uri uri=android.net.Uri.parse("content://"+UpdateFileProvider.AUTHORITY+"/"+android.net.Uri.encode(name));
    Intent i=new Intent(Intent.ACTION_VIEW);
    i.setDataAndType(uri,"application/vnd.android.package-archive");
    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
    startActivity(i);
+   return true;
   }catch(Exception e){
    Toast.makeText(this,"Откройте уведомление о загрузке, чтобы установить обновление",Toast.LENGTH_LONG).show();
+   return false;
   }
  }
  void stop(){ready=paused=false;h.removeCallbacks(tick);if(mp!=null){MediaPlayer old=mp;Surface target=surface;mp=null;surface=null;new Thread(()->{try{old.release();}finally{if(target!=null)target.release();}}).start();}}
@@ -715,7 +718,7 @@ static class Deck {
   }
   return super.onKeyDown(keyCode,event);
  }
- protected void onResume(){super.onResume();foreground=true;refreshLink();if(million&&g.playing())music();ensureDownloadReceiver();long pending=getSharedPreferences("quiz",0).getLong("updateDownloadId",-1);if(pending>0)checkDownloaded(pending);}
- protected void onPause(){foreground=false;silence();if(downloadReceiver!=null){try{unregisterReceiver(downloadReceiver);}catch(Exception ignored){}downloadReceiver=null;}super.onPause();if(mp!=null)screen("home","Воспроизведение остановлено");}
- protected void onDestroy(){silence();try{if(server!=null)server.close();}catch(Exception ignored){}workers.shutdownNow();stop();super.onDestroy();}
+ protected void onResume(){super.onResume();foreground=true;refreshLink();if(million&&g.playing())music();}
+ protected void onPause(){foreground=false;silence();super.onPause();if(mp!=null)screen("home","Воспроизведение остановлено");}
+ protected void onDestroy(){if(downloadReceiver!=null){try{unregisterReceiver(downloadReceiver);}catch(Exception ignored){}downloadReceiver=null;}silence();try{if(server!=null)server.close();}catch(Exception ignored){}workers.shutdownNow();stop();super.onDestroy();}
 }
