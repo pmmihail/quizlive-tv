@@ -1,5 +1,6 @@
 package ru.newyear.quiz.live;
 import android.app.*;
+import android.content.Intent;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -334,6 +335,10 @@ static class Deck {
  int mainSel=0;
  HomeStage homeStage;
  Bitmap qrBitmap;
+ AlertDialog exitDialog,updateDialog;
+ volatile boolean updateChecking;
+ boolean updatePending,updateOffered;
+ String updateTag="",updateUrl="";
  final String[] labels={"Все фильмы","Новогодние","Российские и СССР","Зарубежные"};
  JSONArray[] groups={new JSONArray(),new JSONArray(),new JSONArray(),new JSONArray()};
  void categorize(JSONArray list){
@@ -397,9 +402,9 @@ static class Deck {
   workers.execute(()->{while(!server.isClosed())try{Socket s=server.accept();workers.execute(()->serve(s));}catch(Exception e){break;}});
   load();
   }catch(Exception e){status="Ошибка запуска пульта";loading=false;}
-  draw();}
+  draw();maybeCheckUpdate(false);}
  String read(InputStream in)throws Exception{try(Scanner sc=new Scanner(in,"UTF-8")){return sc.useDelimiter("\\A").next();}}
- JSONObject fetch(String url)throws Exception{URLConnection c=new URL(url.startsWith("http")?url:base+url).openConnection();c.setConnectTimeout(10000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","QuizLive/2.7");c.setRequestProperty("Accept","application/json");return new JSONObject(read(c.getInputStream()));}
+ JSONObject fetch(String url)throws Exception{URLConnection c=new URL(url.startsWith("http")?url:base+url).openConnection();c.setConnectTimeout(10000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","QuizLive/2.8");c.setRequestProperty("Accept","application/json");return new JSONObject(read(c.getInputStream()));}
  void choose(boolean film){
  stop();cinema=film;songs=film?groups[group]:music;seconds=film?filmSeconds:musicSeconds;
  round=0;JSONArray history=film?movies:music;for(int j=0;j<history.length();j++)if(used.contains(id(history.optJSONObject(j))))round++;
@@ -473,6 +478,70 @@ static class Deck {
   mainVisible=true;stop();silence();
   million=false;phrasesActive=false;stage.setVisibility(View.GONE);phraseStage.setVisibility(View.GONE);
   mode="home";status="Готовы к игре";draw();
+  if(updatePending)offerUpdate(updateTag,updateUrl);
+ }
+ void askExit(){
+  if(exitDialog!=null&&exitDialog.isShowing())return;
+  exitDialog=new AlertDialog.Builder(this).setTitle("Закрыть приложение?")
+   .setMessage("Точно хотите закрыть приложение?")
+   .setPositiveButton("Да",(d,w)->finishAndRemoveTask())
+   .setNegativeButton("Нет",null).setCancelable(true).show();
+  try{exitDialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();}catch(Exception ignored){}
+ }
+ String appVersionName(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "0";}}
+ int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 0;}}
+ int versionNumber(String name){
+  try{
+   String s=name.trim();if(s.startsWith("v")||s.startsWith("V"))s=s.substring(1);
+   String[] p=s.split("\\.");
+   return Integer.parseInt(p[0])*1000+(p.length>1?Integer.parseInt(p[1].replaceAll("[^0-9].*$","")):0);
+  }catch(Exception e){return 0;}
+ }
+ void maybeCheckUpdate(boolean force){
+  long last=getSharedPreferences("quiz",0).getLong("updateLastCheck",0);
+  if(!force&&last>0&&System.currentTimeMillis()-last<14L*24*3600*1000)return;
+  if(updateChecking)return;
+  updateChecking=true;
+  workers.execute(()->{
+   try{
+    JSONObject rel=fetch("https://raw.githubusercontent.com/pmmihail/quizlive-tv/main/latest.json");
+    String tag0=rel.optString("tag_name","");String tag=tag0.isEmpty()?rel.optString("versionName",""):tag0;
+    String cur=appVersionName();
+    int remoteCode=rel.optInt("versionCode",0);
+    getSharedPreferences("quiz",0).edit().putLong("updateLastCheck",System.currentTimeMillis()).apply();
+    android.util.Log.i("QuizLive","update check: latest="+tag+" current="+cur+" remoteCode="+remoteCode);
+    if(remoteCode>0?remoteCode>appVersionCode():versionNumber(tag)>versionNumber(cur)){
+     String url=rel.optString("page",rel.optString("apk","https://github.com/pmmihail/quizlive-tv/releases/latest"));
+     updateOffered=false;
+     h.post(()->offerUpdate(tag,url));
+    }else if(force){
+     h.post(()->Toast.makeText(this,"Установлена последняя версия: "+cur,Toast.LENGTH_SHORT).show());
+    }
+   }catch(Exception e){
+    getSharedPreferences("quiz",0).edit().putLong("updateLastCheck",System.currentTimeMillis()).apply();
+    android.util.Log.w("QuizLive","update check failed",e);
+    if(force)h.post(()->Toast.makeText(this,"Не удалось проверить обновления. Проверьте интернет.",Toast.LENGTH_LONG).show());
+   }finally{updateChecking=false;}
+  });
+ }
+ void offerUpdate(String tag,String url){
+  updateTag=tag;updateUrl=url;updatePending=true;
+  if(!mainVisible||isFinishing()||updateOffered||(updateDialog!=null&&updateDialog.isShowing()))return;
+  updatePending=false;updateOffered=true;
+  updateDialog=new AlertDialog.Builder(this).setTitle("Доступно обновление")
+   .setMessage("В GitHub опубликована версия "+tag.replaceFirst("^[vV]","")+".\nСейчас установлена "+appVersionName()+".\n\nОткрыть страницу обновления?")
+   .setPositiveButton("Обновить",(d,w)->openUpdatePage())
+   .setNegativeButton("Позже",null).setCancelable(true).show();
+  try{updateDialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();}catch(Exception ignored){}
+ }
+ void openUpdatePage(){
+  try{
+   Intent i=new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(updateUrl));
+   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);
+  }catch(Exception e){
+   try{android.content.ClipboardManager cm=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);cm.setPrimaryClip(android.content.ClipData.newPlainText("QuizLive update",updateUrl));}catch(Exception ignored){}
+   Toast.makeText(this,"Не удалось открыть браузер. Ссылка скопирована: "+updateUrl,Toast.LENGTH_LONG).show();
+  }
  }
  void stop(){ready=paused=false;h.removeCallbacks(tick);if(mp!=null){MediaPlayer old=mp;Surface target=surface;mp=null;surface=null;new Thread(()->{try{old.release();}finally{if(target!=null)target.release();}}).start();}}
  void screen(String m,String s){stop();mode=m;status=s;draw();}
@@ -500,6 +569,7 @@ static class Deck {
  String command(String action,String value)throws Exception{
   int i;try{i=Integer.parseInt(value);}catch(Exception e){i=-1;}
   if(action.equals("main"))showMain();
+  else if(action.equals("updatecheck"))maybeCheckUpdate(true);
   else if(!action.isEmpty()&&!action.equals("catalog")&&!action.equals("refresh"))mainVisible=false;
   if(action.equals("quiz")){
  
@@ -569,7 +639,7 @@ static class Deck {
  byte[] bytes=body.getBytes("UTF-8");OutputStream out=s.getOutputStream();
  out.write(("HTTP/1.1 "+code+" OK\r\nContent-Type: "+mime+"; charset=utf-8\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\nContent-Length: "+bytes.length+"\r\n\r\n").getBytes("UTF-8"));out.write(bytes);
  }catch(Exception ignored){}}
- @Override public void onBackPressed(){if(mainVisible)super.onBackPressed();else showMain();}
+ @Override public void onBackPressed(){if(mainVisible)askExit();else showMain();}
  @Override public boolean onKeyDown(int keyCode,KeyEvent event){
   if(mainVisible){
    boolean ok=true;

@@ -36,7 +36,7 @@ label{border-color:#ffffff20;font-size:14px;padding:6px 0}label button{font-size
 <section><h2>Команды</h2><article id=teams></article><form onsubmit="event.preventDefault();send('add',el('team').value);el('team').value=''"><input id=team placeholder="Название команды" maxlength=22 required><button>Добавить</button></form>
 <div id=finish><button onclick="send('scores')">Счёт на ТВ</button><button onclick="send('final')">Финал ★</button></div></section>
 <details id=library><summary><span id=selection>Выбор песен</span></summary><input type=search placeholder="Песня или исполнитель" id=q oninput="render()"><div><button onclick="send('all')">Выбрать все</button><button onclick="send('none')">Снять все</button></div><small>▶ ТВ — предпросмотр без зачёта раунда</small><article id=list></article><button onclick="send('refresh')">Обновить каталоги</button></details>
-<div id=general><button onclick="send('home')">Заставка</button><button onclick="confirm('Обнулить очки и историю обоих квизов?')&&send('reset')">Новая игра</button></div>
+<div id=general><button onclick="send('home')">Заставка</button><button onclick="send('updatecheck')">Проверить обновления</button><button onclick="confirm('Обнулить очки и историю обоих квизов?')&&send('reset')">Новая игра</button></div>
 <script>
 const el=id=>document.getElementById(id);let state={},songs=[],busy=false;
 async function api(a,v=''){let r=await fetch('?'+a+'='+encodeURIComponent(v),{method:'POST',headers:{'X-Quiz':'live'},signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();return r.json()}
