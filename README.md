@@ -1,19 +1,21 @@
-# QuizLive 2.8
+# QuizLive 2.9
 
 Android TV-приложение «Новогодний квиз»: «Угадай мелодию», «Угадай фильм», «Кто хочет стать миллионером» и «Закончи фразу».
 
-Пакет `ru.newyear.quiz.live`, versionCode 13, versionName 2.8, minSdk 26 (Android 8+), targetSdk 34.
-[Скачать подписанный APK](releases/QuizLive-2.8.apk).
+Пакет `ru.newyear.quiz.live`, versionCode 14, versionName 2.9, minSdk 26 (Android 8+), targetSdk 34.
+[Скачать подписанный APK](releases/QuizLive-2.9.apk).
 
 ![Главный экран QuizLive: четыре игры и QR-код пульта](docs/main-menu.png)
 
-## Что нового в 2.8
+## Что нового в 2.9
 
 - **Подтверждение выхода.** На главном экране кнопка «Назад» открывает диалог «Закрыть приложение?» — «Точно хотите закрыть приложение?» с кнопками **Нет** (по умолчанию в фокусе) и **Да**. «Нет»/Back закрывают только окно, «Да» закрывает приложение. Из игры «Назад» по-прежнему возвращает на главный экран.
 - **Проверка обновлений с GitHub.** При запуске не чаще одного раза в 14 дней приложение читает
   `https://raw.githubusercontent.com/pmmihail/quizlive-tv/main/latest.json`. Если там `versionCode` больше установленного,
-  показывается диалог «Доступно обновление» с версией и кнопками **Обновить** (открывает страницу релиза на GitHub
-  в браузере ТВ) и **Позже**. Если браузера нет — ссылка копируется в буфер обмена и показывается в сообщении.
+  показывается диалог «Доступно обновление» с версией и кнопками **Обновить** и **Позже**.
+  «Обновить» скачивает APK из поля `apk` через системный `DownloadManager` и по завершении открывает системный
+  установщик пакетов (нужно разрешение «Установка неизвестных приложений» для QuizLive). Если запустить установщик
+  не удалось, остаётся уведомление о загрузке; при отсутствии APK-ссылки открывается страница релиза в браузере.
   Время последней проверки хранится в настройках (`updateLastCheck`). В веб-пульте есть кнопка
   «Проверить обновления» (команда `updatecheck`) для проверки вручную.
 - `latest.json` в публичном репозитории — лента обновлений (см. ниже).
@@ -41,9 +43,9 @@ adb install releases/QuizLive-2.8.apk
 adb shell am start -n ru.newyear.quiz.live/.MainActivity
 ```
 
-Если установлена QuizLive 2.6 или 2.7 со старым ключом, установка поверх завершится ошибкой
+Если установлена QuizLive 2.6 (старый ключ), установка поверх завершится ошибкой
 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Сначала удалите старую версию (`adb uninstall ru.newyear.quiz.live`,
-это сбросит её настройки), затем установите 2.8.
+это сбросит её настройки), затем установите 2.9. Версии 2.7/2.8 подписаны тем же ключом и обновляются поверх.
 
 ### Пульт
 
@@ -75,7 +77,7 @@ adb shell am start -n ru.newyear.quiz.live/.MainActivity
 Лента обновлений: <https://raw.githubusercontent.com/pmmihail/quizlive-tv/main/latest.json>
 
 ```json
-{"versionCode":13,"versionName":"2.8","page":"https://github.com/pmmihail/quizlive-tv/releases/tag/v2.8","apk":"https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.8.apk"}
+{"versionCode":14,"versionName":"2.9","page":"https://github.com/pmmihail/quizlive-tv/releases/tag/v2.9","apk":"https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk"}
 ```
 
 Чтобы выпустить новую версию, поднимите `versionCode`/`versionName` в `src/AndroidManifest.xml`, соберите и
@@ -98,4 +100,4 @@ $env:QUIZLIVE_KEYSTORE_PASSWORD = '<пароль>'
 Без сохранённого ключа обновить установленную версию поверх не получится. Скрипт печатает путь к готовому APK
 в `build/` и проверяет подпись через `apksigner verify`.
 
-SHA-256 APK 2.8 — `980595E787E1F165EBEAB886609B309CB9628C3E0D561F411B96635268B36279`
+SHA-256 APK 2.9 — `AFF4FCEB49BA663EF11613F6767B5914015E31BB350653B862B601F1C3052A83`
