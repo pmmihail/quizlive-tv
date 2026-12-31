@@ -1,0 +1,5 @@
+# QuizLive 2.9 Landing Page
+User-agent: *
+Allow: /
+
+Sitemap: https://quiz.mrvision.ru/sitemap.xml

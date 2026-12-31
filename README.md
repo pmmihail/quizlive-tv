@@ -2,6 +2,8 @@
 
 Android TV-приложение «Новогодний квиз»: «Угадай мелодию», «Угадай фильм», «Кто хочет стать миллионером» и «Закончи фразу».
 
+🌐 **Лендинг с описанием всех игр и инструкцией по установке:** https://quiz.mrvision.ru/ — исходники в каталоге [`site/`](site/).
+
 Пакет `ru.newyear.quiz.live`, versionCode 14, versionName 2.9, minSdk 26 (Android 8+), targetSdk 34.
 [Скачать подписанный APK](releases/QuizLive-2.9.apk).
 

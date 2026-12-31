@@ -5,3 +5,5 @@ src/assets/*.png binary
 src/assets/index.html -text
 src/assets/bank.txt -text
 src/assets/phrases.json -text
+site/assets/*.webp binary
+site/assets/*.jpg binary

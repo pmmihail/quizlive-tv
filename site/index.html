@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QuizLive 2.9 — Новогодний квиз для Android TV: Угадай мелодию, Угадай фильм, Кто хочет стать миллионером, Закончи фразу. 4 игры, 214 песен, 300 фильмов, 360 вопросов, 500 карточек. Без регистрации и подписок.">
+  <meta name="theme-color" content="#0b1b45">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="canonical" href="https://quiz.mrvision.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuizLive 2.9 — Новогодний квиз для Android TV">
+  <meta property="og:description" content="Четыре новогодние игры на телевизоре: Угадай мелодию, Угадай фильм, Миллионер, Закончи фразу. Скачайте APK 2.9 и начните праздник.">
+  <meta property="og:image" content="https://quiz.mrvision.ru/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Главный экран QuizLive 2.9: четыре игры и пульт ведущего">
+  <meta property="og:url" content="https://quiz.mrvision.ru/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuizLive 2.9 — Новогодний квиз для Android TV">
+  <meta name="twitter:description" content="Четыре новогодние игры на телевизоре: Угадай мелодию, Угадай фильм, Миллионер, Закончи фразу. Скачайте APK 2.9 и начните праздник.">
+  <meta name="twitter:image" content="https://quiz.mrvision.ru/assets/og-image.jpg">
+  <link rel="preload" as="image" href="assets/winter.webp">
+  <link rel="preload" as="image" href="assets/screenshot-main-2.9.webp">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261231-2">
+  <title>QuizLive 2.9 — Новогодний квиз для Android TV</title>
+  <link rel="stylesheet" href="styles.css?v=20261231-2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuizLive",
+    "operatingSystem": "Android TV 8.0+",
+    "softwareVersion": "2.9",
+    "applicationCategory": "GameApplication",
+    "downloadUrl": "https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB",
+      "availability": "https://schema.org/InStock"
+    },
+    "description": "Новогодний квиз для Android TV: Угадай мелодию (214 песен), Угадай фильм (300 фильмов), Кто хочет стать миллионером (360 вопросов), Закончи фразу (500 карточек). Веб-пульт ведущего, караоке, подсказки, счёт команд.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuizLive"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Нужен ли аккаунт или интернет для игры?", "acceptedAnswer": {"@type": "Answer", "text": "Аккаунт и регистрация не нужны. Интернет нужен для загрузки каталогов песен и фильмов из Nextcloud (HTTPS) и для проверки обновлений. Вопросы «Миллионера» и карточки «Закончи фразу» встроены в приложение. Пульт ведущего работает в локальной Wi‑сети без выхода в интернет."}},
+      {"@type": "Question", "name": "Почему пульт ведущего не открывается на телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Телефон и ТВ должны быть в одной локальной сети. На главном экране ТВ показан QR‑код и адрес http://<IP-ТВ>:8139/<путь>/. Если IP ТВ сменился — вернитесь на главный экран приложения, ссылка и QR обновятся. Из интернета пульт без проброса порта 8139 не откроется."}},
+      {"@type": "Question", "name": "Можно ли установить QuizLive на телефон?", "acceptedAnswer": {"@type": "Answer", "text": "QuizLive рассчитан на Android TV 8.0+ и управление пультом телевизора. Для телефона отдельного приложения нет — телефон используется как веб-пульт ведущего в браузере."}},
+      {"@type": "Question", "name": "Что будет при обновлении с версии 2.6?", "acceptedAnswer": {"@type": "Answer", "text": "Версия 2.6 подписана старым ключом. Установка 2.7–2.9 поверх 2.6 выдаст ошибку INSTALL_FAILED_UPDATE_INCOMPATIBLE. Нужно сначала удалить 2.6: adb uninstall ru.newyear.quiz.live (это сбросит настройки и историю 2.6), затем установить 2.9. Версии 2.7, 2.8, 2.9 подписаны одинаковым ключом и обновляются поверх без проблем."}},
+      {"@type": "Question", "name": "Где скачать новую версию?", "acceptedAnswer": {"@type": "Answer", "text": "APK всегда доступен в последнем релизе GitHub: https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk. Страница релиза с описанием изменений: https://github.com/pmmihail/quizlive-tv/releases/tag/v2.9. Прямая ссылка на APK указывается в ленте обновлений latest.json, которую читает само приложение."}},
+      {"@type": "Question", "name": "Почему не загружается каталог песен или фильмов?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте интернет на ТВ. Каталоги загружаются с публичного Nextcloud (HTTPS). Если сеть есть, а каталог не грузится — откройте веб-пульт и нажмите «Обновить каталоги». Кнопка «Проверить обновления» проверяет версию приложения, а не каталог."}},
+      {"@type": "Question", "name": "Как включить караоке в «Угадай мелодию»?", "acceptedAnswer": {"@type": "Answer", "text": "Во время воспроизведения музыкального фрагмента в веб-пульте нажмите кнопку «Караоке». ТВ начнёт воспроизводить караоке-видео выбранной песни. Для кино кнопка караоке недоступна."}},
+      {"@type": "Question", "name": "Какие подсказки есть в «Кто хочет стать миллионером»?", "acceptedAnswer": {"@type": "Answer", "text": "Три подсказки, по одному разу за игру: 50 на 50 оставляет два варианта, один из которых верный; «Помощь зала» выводит подсказку «Голосуем за варианты»; «Звонок другу» — «Выберите помощника». Ведущий проводит голосование или звонок вживую. После использования подсказка становится недоступной до следующей партии."}}
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="QuizLive — главная">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffdc89" d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4zm0 36c-8.8 0-16-7.2-16-16S15.2 8 24 8s16 7.2 16 16-7.2 16-16 16z"/><path fill="#08163a" d="M24 10c-7.7 0-14 6.3-14 14s6.3 14 14 14 14-6.3 14-14-6.3-14-14-14zm6 14h-4v4h-4v-4h-4v-4h4v-4h4v4h4v4z"/></svg>
+        <span class="logo-text">QuizLive</span>
+      </a>
+      <nav class="nav" role="navigation" aria-label="Основная навигация">
+        <ul class="nav-list" id="navList">
+          <li><a href="#games" class="nav-link">Игры</a></li>
+          <li><a href="#install" class="nav-link">Установка</a></li>
+          <li><a href="#remote" class="nav-link">Пульт</a></li>
+          <li><a href="#updates" class="nav-link">Обновления</a></li>
+          <li><a href="#faq" class="nav-link">Вопросы</a></li>
+        </ul>
+        <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" class="btn btn-primary nav-cta" download>Скачать 2.9</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Открыть меню">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Новогодний квиз для Android TV</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-title-main">QuizLive <span class="hero-version">2.9</span></span>
+            <span class="hero-greeting" aria-hidden="true">С Новым 2027 Годом!</span>
+          </h1>
+          <p class="hero-lead">Четыре классические игры в одном приложении для большого экрана. Музыка, кино, интеллект и эрудиция — соберите компанию и играйте с пультом ведущего на телефоне.</p>
+          <div class="hero-badges" aria-label="Особенности приложения">
+            <span class="badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4V8c0-2.21-1.79-4-4-4H10c-2.21 0-4 1.79-4 4v10zM10 6h12v10H10V6zm-2 12h16v2H8v-2z"/></svg> Android TV 8.0+</span>
+            <span class="badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.95 2.25z"/></svg> Версия 2.9</span>
+            <span class="badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l6.92 3.08v6.74c-3.58-.87-6.92-4-6.92-7.82zm0 19.64V13h-2v9.82c2.86-.56 5.47-2.24 7-4.56l2 2.58c-2.43 1.59-5.47 2.56-9 2.56z"/></svg> Без регистрации и подписок</span>
+          </div>
+          <div class="hero-stats" aria-label="Статистика контента">
+            <div class="stat"><span class="stat-value">4</span><span class="stat-label">игры</span></div>
+            <div class="stat"><span class="stat-value">214</span><span class="stat-label">песен с клипами</span></div>
+            <div class="stat"><span class="stat-value">300</span><span class="stat-label">фильмов</span></div>
+            <div class="stat"><span class="stat-value">360</span><span class="stat-label">вопросов</span></div>
+            <div class="stat"><span class="stat-value">500</span><span class="stat-label">карточек фраз</span></div>
+          </div>
+          <div class="hero-cta">
+            <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" class="btn btn-primary btn-lg" download>Скачать QuizLive 2.9</a>
+            <a href="#install" class="btn btn-outline btn-lg">Как установить</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-winter-wrapper">
+            <img src="assets/winter.webp" alt="" class="hero-winter" width="1672" height="941" loading="eager">
+            <div class="hero-tv-frame">
+              <img src="assets/screenshot-main-2.9.webp" alt="Главный экран QuizLive: четыре плитки игр и QR-код пульта ведущего" class="hero-screenshot" width="1920" height="1080" loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="section games" aria-labelledby="games-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="games-title" class="section-title">Четыре игры — один праздник</h2>
+          <p class="section-lead">Каждая игра — отдельный режим с полноценным веб-пультом ведущего. Запускайте фрагменты, ставьте на паузу, ведите счёт команд, используйте подсказки и караоке.</p>
+        </header>
+        <div class="games-grid">
+          <article class="game-card" data-game="1">
+            <div class="game-card-header">
+              <span class="game-number" aria-hidden="true">1</span>
+              <div class="game-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <h3 class="game-title">Угадай мелодию</h3>
+            </div>
+            <p class="game-lead">214 песен с видеоклипами. Ведущий запускает фрагмент, команды угадывают, ведущий начисляет очки.</p>
+            <ul class="game-features">
+              <li>Фрагмент по умолчанию 16 сек; длительность выбирается: 5/10/16/20/30/45/60 с</li>
+              <li>Пауза, повтор, показ ответа, включение караоке-видео выбранной песни</li>
+              <li>Фильтрация и отключение песен, выбор следующей, предпрослушивание на ТВ без зачёта раунда</li>
+              <li>Счёт команд: плюс/минус/удалить/добавить до 10 команд</li>
+            </ul>
+          </article>
+          <article class="game-card" data-game="2">
+            <div class="game-card-header">
+              <span class="game-number" aria-hidden="true">2</span>
+              <div class="game-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 12l2 2 4-4"/><path d="M12 8v8"/></svg>
+              </div>
+              <h3 class="game-title">Угадай фильм</h3>
+            </div>
+            <p class="game-lead">300 фильмов в четырёх подборках. Ведущий запускает отрывок, ставит паузу, показывает ответ и ведёт счёт команд.</p>
+            <ul class="game-features">
+              <li>Фрагмент по умолчанию 30 сек (макс. 30 с)</li>
+              <li>Подборки: «Все фильмы», «Новогодние», «Российские и СССР», «Зарубежные»</li>
+              <li>Поиск по названию/стране/каналу/году, отключение фильмов в подборке</li>
+              <li>Тот же веб-пульт: пауза, повтор, ответ, счёт команд</li>
+            </ul>
+          </article>
+          <article class="game-card" data-game="3">
+            <div class="game-card-header">
+              <span class="game-number" aria-hidden="true">3</span>
+              <div class="game-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h3 class="game-title">Кто хочет стать миллионером</h3>
+            </div>
+            <p class="game-lead">360 вопросов, 15 вопросов в партии, лестница до 1&nbsp;000&nbsp;000&nbsp;₽. Классические правила с несгораемыми суммами и тремя подсказками.</p>
+            <ul class="game-features">
+              <li>Три уровня сложности: в партии по 5 вопросов каждого уровня; несгораемые суммы — 5&nbsp;000 и 100&nbsp;000&nbsp;₽</li>
+              <li>Подсказки по одному разу за игру: 50 на 50, «Помощь зала», «Звонок другу» — ведущий проводит их вживую</li>
+              <li>Ведущий выбирает ответ, подтверждает, использует подсказки, забирает сумму</li>
+              <li>Звук и музыка в интерфейсе (вкл/выкл), фоновая музыка меняется по этапам</li>
+            </ul>
+          </article>
+          <article class="game-card" data-game="4">
+            <div class="game-card-header">
+              <span class="game-number" aria-hidden="true">4</span>
+              <div class="game-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20"/><path d="M6.5 17v-8.5"/><path d="M12 14h6"/><path d="M12 18h4"/></svg>
+              </div>
+              <h3 class="game-title">Закончи фразу</h3>
+            </div>
+            <p class="game-lead">500 карточек: Кино 305, Реклама 131, Телешоу 64. ТВ показывает начало, игроки произносят концовку вслух.</p>
+            <ul class="game-features">
+              <li>Ведущий отмечает «угадали/не угадали», может показать подсказку-источник и правильную концовку</li>
+              <li>В партии 5/10/15/20/30 раундов на выбор</li>
+              <li>По итогам — количество угаданных и пропущенных</li>
+              <li>Категория фразы видна на экране ТВ; подсказка открывает источник</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section install" aria-labelledby="install-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="install-title" class="section-title">Как установить</h2>
+          <p class="section-lead">Два способа: с компьютера через ADB (надёжный) или напрямую на ТВ через браузер/флешку. Выберите удобный — инструкции полностью доступны без JavaScript.</p>
+        </header>
+
+        <div class="install-methods">
+          <div class="install-tabs" role="tablist" aria-label="Выбор способа">
+            <button type="button" role="tab" id="tab-adb" class="install-tab active" aria-selected="true" aria-controls="panel-adb" tabindex="0">С компьютера через ADB</button>
+            <button type="button" role="tab" id="tab-direct" class="install-tab" aria-selected="false" aria-controls="panel-direct" tabindex="-1">Без компьютера (на ТВ)</button>
+          </div>
+
+          <div class="install-panels">
+            <div role="tabpanel" id="panel-adb" class="install-panel active" aria-labelledby="tab-adb" tabindex="0">
+              <details class="install-step" open>
+                <summary>Шаг 1. Подготовьте телевизор</summary>
+                <div class="install-step-content">
+                  <ol>
+                    <li>Убедитесь, что ТВ работает на Android TV 8.0+ (API 26) и подключён к той же сети Wi‑Fi или к тому же роутеру, что и компьютер.</li>
+                    <li>Откройте <strong>Настройки → О телевизоре</strong> (пункт может называться «Устройство» или «Система») → <strong>Сборка</strong> / <strong>Номер сборки</strong>. Нажмите на него 7 раз, пока ТВ не сообщит, что вы стали разработчиком.</li>
+                    <li>Вернитесь в Настройки → <strong>Для разработчиков</strong> (или «Параметры разработчика»). Включите «Отладка по USB» и, если есть, «Отладка по сети» / «ADB over network».</li>
+                    <li>Узнайте IP-адрес ТВ: Настройки → Сеть → IP-адрес (пример: 192.168.1.45).</li>
+                  </ol>
+                  <p class="note">Названия пунктов зависят от прошивки. Если «Отладка по сети» не включается, отключите VPN на ТВ и проверьте, что сеть не гостевая.</p>
+                </div>
+              </details>
+
+              <details class="install-step" open>
+                <summary>Шаг 2. Установите APK через ADB</summary>
+                <div class="install-step-content">
+                  <p>Скачайте <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" target="_blank" rel="noopener">QuizLive-2.9.apk</a> и <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform-Tools</a>, распакуйте Platform-Tools в удобную папку.</p>
+                  <p>Откройте терминал (командную строку) в папке <code>platform-tools</code>, перейдите в папку с APK или укажите полный путь к файлу и выполните команды по очереди:</p>
+                  <div class="code-block" data-command="adb connect 192.168.1.45:5555"><button type="button" class="copy-btn" aria-label="Копировать команду" data-copy="adb connect 192.168.1.45:5555"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать</span></button><code>adb connect 192.168.1.45:5555</code></div>
+                  <div class="code-block" data-command="adb devices"><button type="button" class="copy-btn" aria-label="Копировать команду" data-copy="adb devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать</span></button><code>adb devices</code></div>
+                  <div class="code-block" data-command="adb install -r QuizLive-2.9.apk"><button type="button" class="copy-btn" aria-label="Копировать команду" data-copy="adb install -r QuizLive-2.9.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать</span></button><code>adb install -r QuizLive-2.9.apk</code></div>
+                  <p class="code-note">Положите <code>QuizLive-2.9.apk</code> в папку Platform-Tools или укажите полный путь к файлу.</p>
+                  <div class="code-block" data-command="adb shell am start -n ru.newyear.quiz.live/.MainActivity"><button type="button" class="copy-btn" aria-label="Копировать команду" data-copy="adb shell am start -n ru.newyear.quiz.live/.MainActivity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать</span></button><code>adb shell am start -n ru.newyear.quiz.live/.MainActivity</code></div>
+                  <p class="code-note">После <code>adb connect</code> на ТВ появится запрос «Разрешить отладку по USB?» — нажмите «ОК» (можно «Всегда разрешать»). В выводе <code>adb devices</code> устройство должно быть в статусе <code>device</code>, а не <code>unauthorized</code>.</p>
+                </div>
+              </details>
+
+              <details class="install-step install-warning" open>
+                <summary>⚠ Важно: обновление с версии 2.6</summary>
+                <div class="install-step-content">
+                  <p><strong>Версия 2.6 подписана старым ключом.</strong> Установка 2.7–2.9 поверх 2.6 завершится ошибкой <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>.</p>
+                  <p>Решение: сначала удалите 2.6 (это сбросит настройки и историю 2.6), затем установите 2.9:</p>
+                  <div class="code-block" data-command="adb uninstall ru.newyear.quiz.live"><button type="button" class="copy-btn" aria-label="Копировать команду" data-copy="adb uninstall ru.newyear.quiz.live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Копировать</span></button><code>adb uninstall ru.newyear.quiz.live</code></div>
+                  <p>Версии <strong>2.7, 2.8, 2.9 подписаны одинаковым ключом</strong> и обновляются поверх без проблем (настройки и история сохраняются).</p>
+                </div>
+              </details>
+
+              <details class="install-step">
+                <summary>Если ADB не подключается</summary>
+                <div class="install-step-content">
+                  <ul>
+                    <li><code>adb devices</code> показывает <code>unauthorized</code> — подтвердите запрос на экране ТВ и повторите команду. Если запрос не появился, отключите и снова включите отладку по сети.</li>
+                    <li>Проверьте IP-адрес телевизора и что компьютер и ТВ находятся в одной подсети; гостевой Wi‑Fi и изоляция клиентов могут блокировать подключение.</li>
+                    <li>На Android 11+ может понадобиться «Беспроводная отладка» с сопряжением по коду — следуйте подсказкам на экране ТВ.</li>
+                    <li>Если соединение сбрасывается, выполните <code>adb kill-server</code> и повторите <code>adb connect &lt;IP-ТВ&gt;:5555</code>.</li>
+                    <li>Ошибка <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> означает, что установлена версия 2.6: удалите её командой из блока выше и установите 2.9 заново.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="install-step">
+                <summary>Ссылки для скачивания</summary>
+                <div class="install-step-content">
+                  <ul class="link-list">
+                    <li><a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" target="_blank" rel="noopener">QuizLive-2.9.apk (прямая ссылка)</a></li>
+                    <li><a href="https://github.com/pmmihail/quizlive-tv/releases/tag/v2.9" target="_blank" rel="noopener">Страница релиза v2.9 на GitHub</a></li>
+                    <li><a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform-Tools (Google)</a></li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div role="tabpanel" id="panel-direct" class="install-panel" aria-labelledby="tab-direct" tabindex="0">
+              <details class="install-step" open>
+                <summary>Вариант А: Скачать APK прямо на ТВ в браузере</summary>
+                <div class="install-step-content">
+                  <ol>
+                    <li>Откройте браузер на ТВ (например, «Веб-просмотр» или Chrome).</li>
+                    <li>Перейдите по ссылке: <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" target="_blank" rel="noopener">прямая ссылка на APK</a> — начнётся загрузка.</li>
+                    <li>Откройте уведомление «Загрузка завершена» или найдите файл в «Загрузках» / файловом менеджере.</li>
+                    <li>При первом запуске APK система спросит: «Разрешить установку неизвестных приложений для этого источника?» — включите переключатель и нажмите «Установить».</li>
+                    <li>После установки нажмите «Открыть».</li>
+                  </ol>
+                  <p class="note">Название пунктов меню может отличаться в зависимости от прошивки ТВ (Android TV, Google TV, Mi TV, Philips и др.).</p>
+                </div>
+              </details>
+
+              <details class="install-step" open>
+                <summary>Вариант Б: Перенос APK на флешке</summary>
+                <div class="install-step-content">
+                  <ol>
+                    <li>Скачайте APK на компьютер/телефон: <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" target="_blank" rel="noopener">прямая ссылка</a>.</li>
+                    <li>Скопируйте файл на USB-флешку, отформатированную в <strong>FAT32</strong> (файл не должен быть внутри архива .zip/.rar).</li>
+                    <li>Вставьте флешку в ТВ, откройте файловый менеджер (например, «Файлы», «X-plore», «Total Commander»).</li>
+                    <li>Найдите флешку, нажмите на <code>QuizLive-2.9.apk</code>.</li>
+                    <li>Разрешите установку неизвестных приложений для файлового менеджера (система подскажет) и установите.</li>
+                  </ol>
+                  <p class="note"><strong>Важно:</strong> Не запускайте APK из архива — распакуйте или скопируйте сам .apk файл. FAT32 — наиболее совместимый вариант для разных ТВ.</p>
+                </div>
+              </details>
+
+              <details class="install-step install-warning" open>
+                <summary>⚠ То же про версию 2.6</summary>
+                <div class="install-step-content">
+                  <p>Если на ТВ уже стоит QuizLive 2.6 — установка 2.9 выдаст ошибку «Приложение не установлено» (разная подпись). Удалите 2.6 через Настройки → Приложения → QuizLive → Удалить, затем установите 2.9. Настройки и история 2.6 не сохранятся. С 2.7/2.8 обновление поверх работает нормально.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <details class="requirements-card" open>
+          <summary>Что понадобится</summary>
+          <div class="requirements-grid">
+            <div class="requirement"><svg class="req-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M12 8v8M8 12h8"/></svg><div><strong>Android TV 8.0+</strong><span>API 26 (Android 8.0 Oreo) или новее</span></div></div>
+            <div class="requirement"><svg class="req-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg><div><strong>Свободное место ~14 МБ</strong><span>APK 13,3 МиБ + запас для установки</span></div></div>
+            <div class="requirement"><svg class="req-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><div><strong>Интернет (для каталогов)</strong><span>Песни и фильмы грузятся с Nextcloud (HTTPS)</span></div></div>
+            <div class="requirement"><svg class="req-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12l20 0M12 1l0 20"/></svg><div><strong>Wi‑Fi (один с телефоном)</strong><span>Для работы веб-пульта ведущего</span></div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="remote" class="section remote" aria-labelledby="remote-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="remote-title" class="section-title">Пульт ведущего</h2>
+          <p class="section-lead">Веб-интерфейс на телефоне — полный контроль игры без вставания с дивана. Пульт работает в локальной сети и не требует доступа из интернета.</p>
+        </header>
+        <div class="remote-grid">
+          <div class="remote-visual" aria-hidden="true">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-header">НОВОГОДНИЙ КВИЗ <strong>2027</strong> Пульт ведущего</div>
+                <div class="phone-modes">
+                  <span class="active">На главную</span>
+                  <span>♫ Музыка</span>
+                  <span>▶ Кино</span>
+                  <span>Миллионер</span>
+                  <span>Закончи фразу</span>
+                </div>
+                <div class="phone-section">
+                  <small id="phone-info">Раунд 1 • Осталось 214 из 214</small>
+                  <h3 id="phone-track">Угадай мелодию</h3>
+                  <span class="phone-btn main">▶ Следующая песня</span>
+                  <div class="phone-row">
+                    <span class="phone-btn">Пауза</span>
+                    <span class="phone-btn">Повтор</span>
+                  </div>
+                  <div class="phone-row">
+                    <span class="phone-btn answer">Ответ</span>
+                    <span class="phone-btn">Караоке</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="remote-content">
+            <h3>Как подключиться</h3>
+            <ol class="remote-steps">
+              <li>На главном экране ТВ отображен QR‑код и адрес <code>http://&lt;IP-телевизора&gt;:8139/&lt;случайный-путь&gt;/</code>.</li>
+              <li>Телефон и ТВ должны быть в <strong>одной локальной сети</strong> (один Wi‑Fi роутер).</li>
+              <li>Отсканируйте QR‑код камерой или введите адрес в браузере телефона — откроется пульт.</li>
+              <li><strong>Интернет-доступа извне нет</strong> — пульт работает только в локальной сети. Из интернета он недоступен без отдельного проброса порта 8139.</li>
+            </ol>
+            <h3>Что умеет пульт</h3>
+            <ul class="remote-features">
+              <li>Запуск любых из 4 игр: «Угадай мелодию», «Угадай фильм», «Миллионер», «Закончи фразу»</li>
+              <li>Управление воспроизведением: пауза, повтор, следующий фрагмент, показ ответа, караоке</li>
+              <li>Счёт команд: +/−, удалить, добавить (до 10 команд)</li>
+              <li>Выбор песен (поиск, выбор всех/снять все) и подборок кино</li>
+              <li>Длительность фрагмента (5–60 с для музыки, до 30 с для кино)</li>
+              <li>Подсказки в «Миллионере» (50/50, Зал, Друг), «Начать игру», «Забрать сумму»</li>
+              <li>Кнопка «Проверить обновления» — ручной запрос к GitHub</li>
+              <li>Кнопка «На главную» — возврат в главное меню ТВ</li>
+            </ul>
+            <div class="remote-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              <p>После перезапуска приложения путь и адрес меняются. Если сменился IP ТВ — вернитесь на главный экран, ссылка и QR обновятся автоматически.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="section updates" aria-labelledby="updates-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="updates-title" class="section-title">Обновления 2.9</h2>
+          <p class="section-lead">Что нового в версии 2.9 (versionCode 14, versionName 2.9) и как работает автообновление с GitHub.</p>
+        </header>
+        <div class="updates-grid">
+          <article class="update-card">
+            <h3>Подтверждение выхода</h3>
+            <p>На главном экране кнопка «Назад» (на пульте ТВ) открывает диалог «Закрыть приложение?» — «Точно хотите закрыть приложение?» с кнопками <strong>Нет</strong> (в фокусе по умолчанию) и <strong>Да</strong>. «Нет» / Back закрывают только диалог, «Да» — завершает приложение (<code>finishAndRemoveTask</code>). Из любой игры «Назад» по-прежнему возвращает на главный экран.</p>
+          </article>
+          <article class="update-card">
+            <h3>Автообновление с GitHub</h3>
+            <p>При запуске (не чаще раза в <strong>14 дней</strong>) приложение читает <code>https://raw.githubusercontent.com/pmmihail/quizlive-tv/main/latest.json</code>. Если <code>versionCode</code> больше установленного — показывается диалог «Доступно обновление» с версией и кнопками <strong>Обновить</strong> / <strong>Позже</strong>.</p>
+          </article>
+          <article class="update-card">
+            <h3>Установка обновления</h3>
+            <p>«Обновить» скачивает APK через системный <code>DownloadManager</code> и открывает системный установщик пакетов (нужно разрешение «Установка неизвестных приложений» для QuizLive). Файл передаётся через встроенный read-only <code>ContentProvider</code> (<code>UpdateFileProvider</code>) — это обходит баг прошивки ТВ, где <code>DownloadManager.query()</code> падает из-за отсутствующей колонки <code>local_filename</code>. Если установщик не открылся — остаётся уведомление DownloadManager; если нет APK-ссылки — открывается страница релиза в браузере.</p>
+          </article>
+          <article class="update-card">
+            <h3>Ручная проверка</h3>
+            <p>В веб-пульте есть кнопка «Проверить обновления» (команда <code>updatecheck</code>) — принудительная проверка без ожидания 14 дней. Время последней проверки хранится в настройках (<code>updateLastCheck</code>).</p>
+          </article>
+          <article class="update-card">
+            <h3>Совместимость подписей</h3>
+            <p>Версии <strong>2.7, 2.8, 2.9</strong> подписаны одинаковым ключом — обновление поверх работает, настройки и история сохраняются. Версия <strong>2.6</strong> подписана старым ключом — <strong>не обновляется поверх</strong> (ошибка <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>), нужно удалить 2.6 перед установкой 2.9.</p>
+          </article>
+          <article class="update-card">
+            <h3>Технические детали</h3>
+            <ul>
+              <li><code>versionName</code>: 2.9</li>
+              <li><code>versionCode</code>: 14</li>
+              <li>Пакет: <code>ru.newyear.quiz.live</code></li>
+              <li><code>minSdk</code>: 26 (Android 8.0+)</li>
+              <li><code>targetSdk</code>: 34</li>
+              <li>SHA-256 APK: <code>8AB25EE72060A8157BEC6BA5EC3D1C456D1DFBC2F3C0DE4F462FFE9DD02A5389</code> (в сноске для проверки)</li>
+              <li>Обновления публикуются в GitHub: <a href="https://github.com/pmmihail/quizlive-tv/releases" target="_blank" rel="noopener">pmmihail/quizlive-tv/releases</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="faq-title" class="section-title">Частые вопросы</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>Нужен ли аккаунт или интернет для игры?</summary>
+            <p>Аккаунт и регистрация не нужны. Интернет нужен для загрузки каталогов песен и фильмов из Nextcloud (HTTPS) и для проверки обновлений. Вопросы «Миллионера» и карточки «Закончи фразу» встроены в приложение. Пульт ведущего работает в локальной Wi‑сети без выхода в интернет.</p>
+          </details>
+          <details>
+            <summary>Почему пульт ведущего не открывается на телефоне?</summary>
+            <p>Телефон и ТВ должны быть в одной локальной сети. На главном экране ТВ показан QR‑код и адрес <code>http://&lt;IP-ТВ&gt;:8139/&lt;путь&gt;/</code>. Если IP ТВ сменился — вернитесь на главный экран приложения, ссылка и QR обновятся. Из интернета пульт без проброса порта 8139 не откроется.</p>
+          </details>
+          <details>
+            <summary>Можно ли установить QuizLive на телефон?</summary>
+            <p>QuizLive рассчитан на Android TV 8.0+ и управление пультом телевизора. Для телефона отдельного приложения нет — телефон используется как веб-пульт ведущего в браузере.</p>
+          </details>
+          <details>
+            <summary>Что будет при обновлении с версии 2.6?</summary>
+            <p>Версия 2.6 подписана старым ключом. Установка 2.7–2.9 поверх 2.6 выдаст ошибку <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>. Нужно сначала удалить 2.6: <code>adb uninstall ru.newyear.quiz.live</code> (это сбросит настройки и историю 2.6), затем установить 2.9. Версии 2.7, 2.8, 2.9 подписаны одинаковым ключом и обновляются поверх без проблем.</p>
+          </details>
+          <details>
+            <summary>Где скачать новую версию?</summary>
+            <p>APK всегда доступен в последнем релизе GitHub: <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" target="_blank" rel="noopener">прямая ссылка</a>. Страница релиза с описанием изменений: <a href="https://github.com/pmmihail/quizlive-tv/releases/tag/v2.9" target="_blank" rel="noopener">v2.9</a>. Прямая ссылка на APK указывается в ленте обновлений <code>latest.json</code>, которую читает само приложение.</p>
+          </details>
+          <details>
+            <summary>Почему не загружается каталог песен или фильмов?</summary>
+            <p>Проверьте интернет на ТВ. Каталоги загружаются с публичного Nextcloud (HTTPS). Если сеть есть, а каталог не грузится — откройте веб-пульт и нажмите «Обновить каталоги». «Проверить обновления» проверяет версию приложения, а не каталог.</p>
+          </details>
+          <details>
+            <summary>Как включить караоке в «Угадай мелодию»?</summary>
+            <p>Во время воспроизведения музыкального фрагмента в веб-пульте нажмите кнопку «Караоке». ТВ начнёт воспроизводить караоке-видео выбранной песни. Для кино кнопка караоке недоступна.</p>
+          </details>
+          <details>
+            <summary>Какие подсказки есть в «Кто хочет стать миллионером»?</summary>
+            <p>Три подсказки, по одному разу за игру: 50 на 50 оставляет два варианта, один из которых верный; «Помощь зала» выводит на экран ТВ подсказку «Голосуем за варианты», «Звонок другу» — «Выберите помощника». Ведущий проводит голосование или звонок вживую. После использования подсказка становится недоступной до следующей партии.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-final" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <h2 id="cta-title">Готовы начать новогодний квиз?</h2>
+          <p>Скачайте QuizLive 2.9, установите на ТВ, отсканируйте QR‑код пульта — и играйте с друзьями и семьёй.</p>
+          <a href="https://github.com/pmmihail/quizlive-tv/releases/latest/download/QuizLive-2.9.apk" class="btn btn-primary btn-xl" download>Скачать QuizLive 2.9</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="QuizLive — главная">
+          <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffdc89" d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4zm0 36c-8.8 0-16-7.2-16-16S15.2 8 24 8s16 7.2 16 16-7.2 16-16 16z"/><path fill="#08163a" d="M24 10c-7.7 0-14 6.3-14 14s6.3 14 14 14 14-6.3 14-14-6.3-14-14-14zm6 14h-4v4h-4v-4h-4v-4h4v-4h4v4h4v4z"/></svg>
+          <span class="logo-text">QuizLive</span>
+        </a>
+        <p class="footer-version">QuizLive 2.9 • Android TV</p>
+        <p class="footer-copyright">© 2026 QuizLive</p>
+      </div>
+      <nav class="footer-links" aria-label="Ссылки">
+        <a href="https://github.com/pmmihail/quizlive-tv" target="_blank" rel="noopener">GitHub репозиторий</a>
+        <a href="https://github.com/pmmihail/quizlive-tv/releases/tag/v2.9" target="_blank" rel="noopener">Релиз v2.9</a>
+        <a href="#top" class="footer-top">Наверх ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261231-2"></script>
+</body>
+</html>
